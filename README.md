@@ -31,7 +31,7 @@ Claude Desktopの設定ファイル（`claude_desktop_config.json`）に以下�
   "mcpServers": {
     "danbooru-rag": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/yourusername/danbooru-rag-mcp.git", "danbooru-rag-mcp"]
+      "args": ["--from", "git+https://github.com/Zaozaotvk40/danbooru-rag-mcp.git", "danbooru-rag-mcp"]
     }
   }
 }
