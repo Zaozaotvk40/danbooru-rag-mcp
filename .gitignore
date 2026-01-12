@@ -1,0 +1,57 @@
+# Claude Code configuration
+claude.md
+
+# Learning notes
+LEARNING_NOTES.md
+MCP_ARCHITECTURE_GUIDE.md
+MCP_DEEP_DIVE.md
+CODE_READING_GUIDE.md
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# LanceDB data (generated)
+data/lancedb/
+
+# UV
+.uv/
+uv.lock
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS
+.DS_Store
+Thumbs.db

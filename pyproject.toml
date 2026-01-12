@@ -1,0 +1,99 @@
+# =============================================================================
+# Danbooru Tag RAG MCP Server
+# =============================================================================
+# このファイルはPythonパッケージの設定を定義します。
+# uvxで実行可能なMCPサーバーとして構成されています。
+#
+# 設計判断:
+# - hatchlingを使用: モダンで高速なビルドバックエンド
+# - src/レイアウト: Pythonパッケージングのベストプラクティス
+# - [project.scripts]でエントリーポイントを定義: uvxからの実行を可能に
+# =============================================================================
+
+[build-system]
+# ビルドシステムの設定
+# hatchlingは現代的なPythonパッケージングツールで、setuptools より高速
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+# パッケージのメタデータ
+name = "danbooru-rag-mcp"
+version = "0.1.0"
+description = "MCP server for semantic search of Danbooru tags using RAG"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Your Name", email = "your@email.com" }
+]
+keywords = ["mcp", "rag", "danbooru", "semantic-search", "lancedb"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+# =============================================================================
+# 依存関係
+# =============================================================================
+# 各ライブラリの役割:
+# - mcp: Model Context Protocol の公式Python SDK
+# - lancedb: 軽量なベクトルデータベース（ローカル実行に最適）
+# - sentence-transformers: 埋め込みモデルの読み込みと推論
+# - pydantic: データバリデーションと型安全性
+# - tqdm: 進捗バー表示（インデックス構築時）
+dependencies = [
+    "mcp>=1.0.0",
+    "lancedb>=0.6.0",
+    "sentence-transformers>=2.2.0",
+    "pydantic>=2.0.0",
+    "tqdm>=4.0.0",
+    "platformdirs>=3.0.0",
+]
+
+# 開発用の追加依存関係
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+# =============================================================================
+# エントリーポイント
+# =============================================================================
+# uvxで実行するためのコンソールスクリプトを定義
+# 使用方法: uvx danbooru-rag-mcp
+[project.scripts]
+danbooru-rag-mcp = "danbooru_rag.server:main"
+
+# =============================================================================
+# Hatch ビルド設定
+# =============================================================================
+# src/レイアウトを使用するための設定
+[tool.hatch.build.targets.wheel]
+packages = ["src/danbooru_rag"]
+
+# danbooru-tags.txtをパッケージ内に含める（uvx実行時に必要）
+[tool.hatch.build.targets.wheel.force-include]
+"danbooru-tags.txt" = "danbooru_rag/danbooru-tags.txt"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/danbooru-tags.txt",
+    "/README.md",
+]
+
+# =============================================================================
+# UV 設定
+# =============================================================================
+[tool.uv]
+dev-dependencies = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+]
