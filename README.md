@@ -1,3 +1,5 @@
+
+
 # Danbooru Tag RAG MCP Server
 
 Danbooruタグのセマンティック検索を提供するMCP (Model Context Protocol) サーバーです。
@@ -38,6 +40,7 @@ Claude Desktopの設定ファイル（`claude_desktop_config.json`）に以下�
 ```
 
 初回起動時にインデックスが自動構築されます（約60,000タグ、数分かかります）。
+インデックスを再構築する場合は、 `uv run scripts/build_index.py` を実行してください。
 
 ### 使用例
 
