@@ -48,7 +48,7 @@ classifiers = [
 # - pydantic: データバリデーションと型安全性
 # - tqdm: 進捗バー表示（インデックス構築時）
 dependencies = [
-    "mcp>=1.0.0",
+    "mcp>=1.0.0,<2.0.0",
     "lancedb>=0.6.0",
     "sentence-transformers>=2.2.0",
     "pydantic>=2.0.0",
